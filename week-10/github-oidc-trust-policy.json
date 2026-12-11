@@ -10,7 +10,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:Chiupeichi/aws-cloud-engineer-journey:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub": "repo:Chiupeichi@216709157/aws-cloud-engineer-journey@1400804162:ref:refs/heads/main"
         }
       }
     }
