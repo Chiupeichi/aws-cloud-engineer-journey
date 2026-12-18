@@ -1,15 +1,19 @@
-import csv
 import os
 
+import boto3
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-DATA_PATH = os.environ.get("PROPERTY_DATA_PATH", "rets_property_sample.csv")
+TABLE_NAME = os.environ.get("PROPERTY_TABLE_NAME", "propertylite-properties")
+AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
+
+
+def property_table():
+    return boto3.resource("dynamodb", region_name=AWS_REGION).Table(TABLE_NAME)
 
 
 def load_properties():
-    with open(DATA_PATH, newline="") as f:
-        return list(csv.DictReader(f))
+    return property_table().scan(Limit=50).get("Items", [])
 
 
 @app.route("/health")
@@ -28,8 +32,7 @@ def list_properties():
 
 @app.route("/properties/<listing_id>")
 def get_property(listing_id):
-    rows = load_properties()
-    match = next((r for r in rows if r.get("L_ListingID") == listing_id), None)
+    match = property_table().get_item(Key={"L_ListingID": listing_id}).get("Item")
     if not match:
         return jsonify(error="not found"), 404
     return jsonify(match)

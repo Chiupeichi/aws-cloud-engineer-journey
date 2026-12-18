@@ -23,9 +23,9 @@ jobs:
     env:
       AWS_REGION: us-east-1
       AWS_ACCOUNT_ID: "723949187960"
-      ECR_REPOSITORY: property-api
-      ECS_CLUSTER: training-cluster
-      ECS_SERVICE: property-api-service
+      ECR_REPOSITORY: property-api-week12
+      ECS_CLUSTER: propertylite-week12-cluster
+      ECS_SERVICE: property-api-week12-service
 
     steps:
       - name: Check out repository

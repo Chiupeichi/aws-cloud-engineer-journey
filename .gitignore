@@ -2,3 +2,23 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# AWS private keys and local credentials
+*.pem
+
+# Sensitive raw training data (contains real PII)
+/rets_property.sql
+
+# Local course references and temporary files
+/aws-cloud-engineer-intern-handbook (1).pdf
+/tmp/
+Icon?
+
+# Terraform local state, cache, and saved plans
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
